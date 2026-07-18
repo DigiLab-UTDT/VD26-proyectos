@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta charset="utf-8">
+<title>VD26 UTDT</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fafaf8; }
+  body { font-family: Helvetica, "Helvetica Neue", Arial, sans-serif; color: #111111; -webkit-font-smoothing: antialiased; }
+  a { color: #111111; }
+  a:hover { color: #111111; }
+  ::selection { background: #111111; color: #fafaf8; }
+</style>
+</helmet>
+<div style="max-width:1440px;margin:0 auto;padding:32px 40px 80px 40px;">
+  <header style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:1px solid #111111;">
+    <h1 style="margin:0;font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-0.04em;line-height:1;">VD26 UTDT</h1>
+    <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#888884;white-space:nowrap;">13 proyectos</span>
+  </header>
+  <main style="display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:64px;padding-top:56px;">
+    <sc-for list="{{ items }}" as="item" hint-placeholder-count="13">
+      <a href="{{ item.url }}" target="_blank" rel="noopener" onMouseEnter="{{ item.enter }}" onMouseLeave="{{ item.leave }}" style="{{ item.wrapStyle }}">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#ececea;">
+          <div style="{{ item.previewInner }}">
+            <sc-if value="{{ item.showFrame }}" hint-placeholder-val="{{ false }}">
+              <iframe src="{{ item.url }}" loading="lazy" scrolling="no" tabIndex="-1" style="width:200%;height:200%;transform:scale(0.5);transform-origin:0 0;border:0;pointer-events:none;display:block;background:#ffffff;"></iframe>
+            </sc-if>
+            {{ item.imageEl }}
+            <sc-if value="{{ item.showPlaceholder }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#f2f2f0 0px,#f2f2f0 14px,#eaeae7 14px,#eaeae7 28px);display:flex;align-items:center;justify-content:center;">
+                <span style="font-family:monospace;font-size:11px;letter-spacing:0.1em;color:#99998f;">{{ item.placeholderLabel }}</span>
+              </div>
+            </sc-if>
+          </div>
+          <div style="{{ item.overlayStyle }}">
+            <h3 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.01em;line-height:1.2;">{{ item.title }}</h3>
+            <p style="margin:0;font-size:13px;line-height:1.5;color:#555550;max-width:56ch;">{{ item.desc }}</p>
+            <p style="margin:0;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#88887f;">{{ item.authors }}</p>
+          </div>
+        </div>
+        <div style="{{ item.metaStyle }}">
+          <div style="display:flex;align-items:baseline;gap:10px;">
+            <span style="font-size:11px;color:#aaaaa2;font-variant-numeric:tabular-nums;">{{ item.num }}</span>
+            <h3 style="{{ item.titleStyle }}">{{ item.title }}</h3>
+          </div>
+          <p style="{{ item.descStyle }}">{{ item.desc }}</p>
+          <p style="margin:0;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#88887f;line-height:1.6;">{{ item.authors }}</p>
+        </div>
+      </a>
+    </sc-for>
+  </main>
+  <footer style="margin-top:96px;padding-top:16px;border-top:1px solid #dddddc;display:flex;justify-content:space-between;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#aaaaa2;">
+    <span>Visualización de Datos</span>
+    <span>Universidad Torcuato Di Tella — 2026</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;hoverStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;zoom&quot;,&quot;revelar&quot;,&quot;cubrir&quot;],&quot;default&quot;:&quot;cubrir&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Interacción&quot;},&quot;livePreviews&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Previews&quot;}}">
+class Component extends DCLogic {
+  state = { hovered: null };
+  data() {
+    const spans = { historias: 6, avengers: 6, joven: 6, gloria: 6, autopista: 4, argentina: 4, parisi: 4, constelaciones: 4, promedio: 4, nintendo: 4, automovil: 3, quiroga: 3, orellano: 3 };
+    const order = ['historias', 'avengers', 'joven', 'gloria', 'autopista', 'argentina', 'parisi', 'constelaciones', 'promedio', 'nintendo', 'automovil', 'quiroga', 'orellano'];
+    const all = [
+      { id: 'historias', span: 6, title: 'Las historias que no podemos contarte', desc: 'Análisis sobre la violencia de género y los femicidios en Argentina. Evidencia falencias estructurales en el sistema judicial, la implicación de fuerzas de seguridad y el desfinanciamiento de líneas de asistencia.', authors: 'Candela Sol Gonzalez Lima, Germán Gómez Bonelli, Luca Mateo Fernandez Ciatti', url: 'https://coruscating-nasturtium-d76c1c.netlify.app/', image: 'uploads/femicidios.jpg' },
+      { id: 'argentina', span: 6, title: 'Argentina concentrada', desc: 'Recorrido histórico sobre 150 años de evolución demográfica en Argentina. Focaliza en la centralización territorial y el crecimiento desproporcionado del AMBA frente al resto del país.', authors: 'Justo Villarroel Bunge, Justo Varela', url: 'https://agent-6a51ae95497ec2bb8244--gentle-khapse-40bf2c.netlify.app/' },
+      { id: 'joven', span: 4, title: 'El día en que el mundo dejó de ser joven', desc: 'Exploración interactiva sobre el envejecimiento global. Analiza la caída de la fertilidad y el aumento de la longevidad para proyectar los cambios en la estructura poblacional.', authors: 'Joaquín Mendiguren, Franco Odiz, Lucas Rehmann', url: 'https://joacoa2006.github.io/Trabajo_Final_VD/' },
+      { id: 'promedio', span: 4, title: 'Construyendo al argentino promedio', desc: 'Perfil estadístico construido a partir de datos oficiales del INDEC y otras fuentes. Sigue la cronología vital hipotética de una ciudadana promedio para reflejar la realidad del país.', authors: 'Lucas Estrada, Francisca Goldstein', url: 'https://estrada-goldstein.vercel.app' },
+      { id: 'autopista', span: 4, title: 'La autopista invisible sobre nuestras cabezas', desc: 'Estudio visual sobre la basura espacial. Aborda la congestión de satélites, cuerpos de cohetes abandonados y fragmentos que orbitan la Tierra.', authors: 'Victoria Iasillo, María Bullrich, Débora Melamed', url: 'https://stalwart-frangollo-b2981d.netlify.app/' },
+      { id: 'gloria', span: 3, title: 'Caminos de Gloria', desc: 'Análisis sobre las 250 películas mejor valoradas de IMDb. Cruza variables de presupuesto, rentabilidad (ROI) y rating para evaluar si el éxito comercial determina el prestigio.', authors: 'Manuel Señaris, Fausto Citera, Benjamín Chejtman', url: 'https://proyectovisualizacion-1.vercel.app/' },
+      { id: 'avengers', span: 3, title: 'Avengers Assemble', desc: 'Análisis financiero del Universo Cinematográfico de Marvel. Detalla la rentabilidad (ROI) a lo largo de sus distintas fases y la brecha de valoración entre la crítica y la audiencia.', authors: 'Erick Santodomingo, Facundo Salcovich, Benjamín Tasat', url: 'https://quiebremarvel.netlify.app/' },
+      { id: 'nintendo', span: 3, title: 'Nintendo 1889 → hoy', desc: 'Análisis histórico y comercial de Nintendo. Revisa el volumen de ventas de sus consolas y juegos, sus ciclos de fracaso y éxito, y su modelo cerrado de negocios.', authors: 'Matías Chiprut, Máximo Caporalini, Manuel Magni', url: 'https://maxcapo12.github.io/' },
+      { id: 'constelaciones', span: 3, title: 'Las constelaciones de mi infancia', desc: 'Análisis sobre el impacto de la contaminación lumínica en Argentina y cómo la urbanización afecta la visibilidad del cielo nocturno en diferentes ciudades.', authors: 'Ariana Blanco, Candela Guinzburg, Valeria Pessolano', url: 'https://valeria-cloud214.github.io/VDD---tp-final/' },
+      { id: 'automovil', span: 3, title: 'La historia del automóvil', desc: 'Evolución de la industria automotriz: desde los primeros motores de combustión y la estandarización de Ford, hasta los cambios aerodinámicos y de consumo en la posguerra.', authors: 'Benjamín Pugliese, Malena Santos, Timo Doeswijk', url: 'https://visualizacion-de-datos-2026.vercel.app/' },
+      { id: 'orellano', span: 3, title: '¿Tomamos un cafecito?', desc: 'Un recorrido por el mundo del café y su consumo en Buenos Aires.', authors: 'Selene Orellano, Victoria Rochwerger', url: 'https://preview.shorthand.com/imPH4eDOqJSdTQ2w/responsive/desktop', image: 'uploads/cafe.jpg' },
+      { id: 'parisi', span: 3, title: '¿Qué tan cerca estamos del fin del mundo?', desc: 'Recorrido interactivo por los asteroides cercanos a la Tierra: del impacto que extinguió a los dinosaurios al Cisne Negro, con datos de la NASA y simulaciones sobre Buenos Aires.', authors: 'Sofía Parisi, Lucía Medina', url: 'https://digilab-utdt.github.io/VD26-asteroides/' },
+      { id: 'quiroga', span: 3, title: 'El costo de un techo', desc: 'Investigación de veinte años sobre el mercado inmobiliario de EE. UU.: del colapso subprime de 2008 al salto de precios de la pandemia, mes a mes, en formato expediente.', authors: 'Gonzalo Quiroga, Luciano Jacofsky, Galo Resnik', url: 'https://digilab-utdt.github.io/VD26-viviendas/' }
+    ];
+    return order.map(id => Object.assign({}, all.find(d => d.id === id), { span: spans[id] }));
+  }
+  renderVals() {
+    const mode = this.props.hoverStyle ?? 'zoom';
+    const live = this.props.livePreviews ?? true;
+    const hovered = this.state.hovered;
+    const items = this.data().map((d, i) => {
+      const h = hovered === d.id;
+      const pend = !!d.pending;
+      const dim = pend || d.pendingInfo;
+      const showFrame = live && !!d.url && !d.image;
+      const showImage = !!d.image;
+      const overlayOn = mode === 'cubrir' && !pend;
+      return {
+        ...d,
+        num: String(i + 1).padStart(2, '0'),
+        enter: () => this.setState({ hovered: d.id }),
+        leave: () => this.setState({ hovered: null }),
+        showFrame,
+        imageEl: showImage ? React.createElement('img', { src: d.image, alt: d.title, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' } }) : null,
+        showPlaceholder: !showFrame && !showImage,
+        placeholderLabel: pend ? 'pendiente' : 'preview',
+        wrapStyle: { gridColumn: 'span ' + d.span, display: 'block', textDecoration: 'none', color: '#111111', cursor: d.url ? 'pointer' : 'default' },
+        previewInner: { position: 'absolute', inset: 0, transition: 'transform 0.6s cubic-bezier(0.2,0.6,0.2,1)', transform: mode === 'zoom' && h && !pend ? 'scale(1.04)' : 'scale(1)' },
+        overlayStyle: { position: 'absolute', inset: 0, background: 'rgba(250,250,248,0.94)', padding: '24px', display: overlayOn ? 'flex' : 'none', flexDirection: 'column', justifyContent: 'flex-end', gap: '10px', opacity: h ? 1 : 0, transition: 'opacity 0.35s ease' },
+        metaStyle: { display: overlayOn ? 'none' : 'flex', flexDirection: 'column', gap: '6px', paddingTop: '14px' },
+        titleStyle: { margin: 0, fontSize: d.span === 6 ? '22px' : '17px', fontWeight: 700, letterSpacing: '-0.01em', lineHeight: 1.25, color: dim ? '#99998f' : '#111111', textDecoration: h && d.url ? 'underline' : 'none', textUnderlineOffset: '3px', textDecorationThickness: '1px' },
+        descStyle: Object.assign(
+          { margin: 0, fontSize: '13px', lineHeight: 1.5, color: dim ? '#aaaaa2' : '#666660', maxWidth: '56ch' },
+          mode === 'revelar' ? { maxHeight: h ? '140px' : '0px', opacity: h ? 1 : 0, overflow: 'hidden', transition: 'max-height 0.45s ease, opacity 0.35s ease' } : {}
+        )
+      };
+    });
+    return { items };
+  }
+}
+</script>
+</body>
+</html>
